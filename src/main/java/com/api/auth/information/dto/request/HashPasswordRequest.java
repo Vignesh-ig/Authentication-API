@@ -7,16 +7,9 @@ import jakarta.validation.constraints.Pattern;
 
 @Schema(description = "Request to hash a password")
 public record HashPasswordRequest(
-        @Schema(
-                description = "Plain password to be hashed",
-                example = "StrongPass@123",
-                required = true
-        )
-        @Pattern(
-                regexp = RegexPatter.PASSWORD,
-                message = "Password must be at least 8 characters long, include at least one special character and one number"
-        )
+        @Schema(description = "Plain password to be hashed", example = "StrongPass123!", required = true)
         @NotBlank(message = "Password must not be empty")
+        @Pattern(regexp = RegexPatter.PASSWORD,
+                message = "Password must be at least 8 characters long, contain at least one uppercase letter, one lowercase letter, one number and one special character")
         String password
-) {
-}
+) {}
