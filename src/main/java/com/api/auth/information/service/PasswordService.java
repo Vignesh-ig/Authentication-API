@@ -2,9 +2,11 @@ package com.api.auth.information.service;
 
 import com.api.auth.information.dto.request.HashPasswordRequest;
 import com.api.auth.information.dto.request.VerifyPasswordRequest;
+import com.api.auth.information.dto.response.HashPasswordResponse;
+import com.api.auth.information.dto.response.VerifyPasswordResponse;
 
 public interface PasswordService {
-    String hashPassword(HashPasswordRequest request);
+    HashPasswordResponse hashPassword(HashPasswordRequest request);
 
-    boolean verifyPassword(VerifyPasswordRequest request);
+    VerifyPasswordResponse verifyPassword(VerifyPasswordRequest request);
 }

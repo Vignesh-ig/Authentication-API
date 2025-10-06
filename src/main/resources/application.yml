@@ -4,10 +4,6 @@ spring:
 
 server:
   port: 8080
-  error:
-    include-message: always
-    include-binding-errors: always
-    include-stacktrace: never
 
 springdoc:
   api-docs:
@@ -18,5 +14,11 @@ springdoc:
 
 logging:
   level:
-    com.api.auth: DEBUG
-    org.springframework.web: INFO
+    com:
+      api:
+        auth: info
+
+    org:
+      springframework:
+        web: info
+        security: info
