@@ -2,54 +2,21 @@ spring:
   application:
     name: Authentication
 
-  # Jackson configuration for JSON serialization
-  jackson:
-    default-property-inclusion: non_null
-    serialization:
-      write-dates-as-timestamps: false
-
-  # Security configuration (permit Swagger endpoints)
-  security:
-    filter:
-      order: 5
-
-# Server configuration
 server:
   port: 8080
   error:
     include-message: always
     include-binding-errors: always
     include-stacktrace: never
-    include-exception: false
 
-# SpringDoc OpenAPI configuration
 springdoc:
   api-docs:
     path: /api-docs
-    enabled: true
-
   swagger-ui:
     path: /swagger-ui.html
     enabled: true
-    operations-sorter: alpha
-    tags-sorter: alpha
-    display-request-duration: true
-    display-operation-id: false
-    show-extensions: true
-    disable-swagger-default-url: true
-    try-it-out-enabled: true
 
-  show-actuator: false
-
-  # Default produces and consumes
-  default-produces-media-type: application/json
-  default-consumes-media-type: application/json
-
-# Logging configuration
 logging:
   level:
     com.api.auth: DEBUG
     org.springframework.web: INFO
-    org.springframework.security: INFO
-  pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [%t] %-40.40logger{39} : %m%n"

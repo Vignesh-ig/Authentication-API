@@ -5,19 +5,11 @@ import jakarta.validation.constraints.NotBlank;
 
 @Schema(description = "Request to verify a password against a hash")
 public record VerifyPasswordRequest(
-        @Schema(
-                description = "Plain password to verify",
-                example = "StrongPass@123",
-                required = true
-        )
-        @NotBlank(message = "Password must not be empty")
-        String password,
+        @Schema(description = "Plain password to verify", example = "StrongPass123!", required = true)
+        @NotBlank(message = "Plain password must not be empty")
+        String plainPassword,
 
-        @Schema(
-                description = "Hashed password to verify against",
-                example = "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
-                required = true
-        )
+        @Schema(description = "Hashed password to verify against", example = "$2a$10$...", required = true)
         @NotBlank(message = "Hashed password must not be empty")
         String hashedPassword
 ) {}
