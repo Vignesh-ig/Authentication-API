@@ -29,8 +29,8 @@ public class PasswordController {
     ) {
         log.info("Received hash password request");
         log.info("Received hash password request for password: {}", request.password());
-        String hashedPassword = passwordService.hashPassword(request);
-        return ResponseEntity.ok(new HashPasswordResponse(hashedPassword));
+        HashPasswordResponse hashedPassword = passwordService.hashPassword(request);
+        return ResponseEntity.ok(hashedPassword);
     }
 
     @PostMapping("/verify")
@@ -39,8 +39,7 @@ public class PasswordController {
             @RequestBody @Valid VerifyPasswordRequest request
     ) {
         log.info("Received verify password request");
-        boolean isValid = passwordService.verifyPassword(request);
-        String message = isValid ? "Password is valid" : "Password is invalid";
-        return ResponseEntity.ok(new VerifyPasswordResponse(isValid, message));
+        VerifyPasswordResponse verifiedPassword = passwordService.verifyPassword(request);
+        return ResponseEntity.ok(verifiedPassword);
     }
 }
