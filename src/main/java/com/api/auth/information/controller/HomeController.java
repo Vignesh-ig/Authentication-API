@@ -8,6 +8,6 @@ public class HomeController {
 
     @GetMapping("/")
     public String home() {
-        return "Welcome to Authentication API!.";
+        return "redirect:/swagger-ui.html";
     }
 }

@@ -13,6 +13,6 @@ public class OpenAPIConfig {
                 .info(new Info()
                         .title("Password Service API")
                         .version("1.0.0")
-                        .description("API for password hashing and verification"));
+                        .description("API for password hashing and verification using BCrypt"));
     }
 }

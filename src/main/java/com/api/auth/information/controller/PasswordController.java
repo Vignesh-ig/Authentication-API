@@ -28,7 +28,6 @@ public class PasswordController {
             @RequestBody @Valid HashPasswordRequest request
     ) {
         log.info("Received hash password request");
-        log.info("Received hash password request for password: {}", request.password());
         HashPasswordResponse hashedPassword = passwordService.hashPassword(request);
         return ResponseEntity.ok(hashedPassword);
     }
