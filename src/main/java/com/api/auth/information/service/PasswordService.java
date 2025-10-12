@@ -7,6 +7,5 @@ import com.api.auth.information.dto.response.VerifyPasswordResponse;
 
 public interface PasswordService {
     HashPasswordResponse hashPassword(HashPasswordRequest request);
-
     VerifyPasswordResponse verifyPassword(VerifyPasswordRequest request);
 }
